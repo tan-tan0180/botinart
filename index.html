@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botin Art | قاب موزیکال سفارشی</title>
+  <style>
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background-color: #faf6f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 500;
+    }
+    select, input[type=text], input[type=url], textarea, input[type=file] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      background: #fff;
+    }
+    textarea { resize: vertical; }
+    .small { font-size:0.95rem; color:#555; margin-top:6px; display:block; }
+    button {
+      background: #d9c4a8;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-top: 24px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover { background: #c8af8f; }
+    footer { text-align: center; padding: 20px; font-size: 0.9rem; color: #777; }
+    .required::after { content: " *"; color: red; }
+    .bank-box{display:none; background:#fff7ef; padding:12px; border-radius:8px; margin-top:12px; border:1px solid #f0dcbc;}
+    .flex { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .price-tag { background:#f5efe6; padding:8px 10px; border-radius:8px; font-weight:600; }
+    .note { font-size:0.95rem; color:#555; margin-top:6px; display:block; }
+    .logo { font-weight:700; font-size:1.2rem; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Botin Art</div>
+    <p>سفارش قاب موزیکال با آهنگ یا ویس دلخواه شما</p>
+  </header>
+
+  <main>
+    <form id="orderForm">
+      <label class="required">انتخاب سایز قاب:</label>
+      <div class="flex">
+        <label class="price-tag"><input type="radio" name="size" value="small" required> کوچک — قیمت A</label>
+        <label class="price-tag"><input type="radio" name="size" value="medium"> متوسط — قیمت B</label>
+        <label class="price-tag"><input type="radio" name="size" value="large"> بزرگ — قیمت C</label>
+      </div>
+
+      <label class="required">انتخاب طرح چیدمان عکس:</label>
+      <select name="layout" required>
+        <option value="">انتخاب کنید</option>
+        <option value="1">طرح ۱</option>
+        <option value="2">طرح ۲</option>
+        <option value="3">طرح ۳</option>
+        <option value="4">طرح ۴</option>
+        <option value="5">طرح ۵</option>
+      </select>
+
+      <label class="required">لینک آهنگ یا ویس:</label>
+      <input type="url" name="music_link" placeholder="مثلاً لینک از تلگرام یا دراپ‌باکس" required>
+      <span class="small">توجه: حجم فایل نباید بیشتر از ۲۰ مگابایت باشد. اگر فایل روی سرویس آپلود دارید، لینک مستقیم قرار دهید.</span>
+
+      <label>متن دلخواه برای قاب:</label>
+      <textarea name="message" rows="3" placeholder="مثلاً: همیشه با منی..."></textarea>
+
+      <h3 style="margin-top:20px;">📦 اطلاعات ارسال</h3>
+
+      <label class="required">نام و نام خانوادگی:</label>
+      <input type="text" name="fullname" placeholder="نام کامل" required>
+
+      <label class="required">شماره تماس:</label>
+      <input type="text" name="phone" placeholder="مثلاً 09xxxxxxxxx" required>
+
+      <label class="required">کد پستی:</label>
+      <input type="text" name="postal_code" placeholder="۱۰ رقم کد پستی" required>
+
+      <label class="required">آدرس دقیق پستی:</label>
+      <textarea name="address" rows="3" placeholder="شهر، خیابان، پلاک، واحد..." required></textarea>
+
+      <label>شیوه ارسال:</label>
+      <input type="text" name="shipping_method" value="تیپاکس (پرداخت کرایه در محل تحویل گیرنده)" readonly>
+
+      <label class="required">روش پرداخت:</label>
+      <div style="margin-top:8px;">
+        <label style="display:block; margin-bottom:8px;">
+          <input type="radio" name="payment_method" value="cod" checked> پرداخت در محل (تیپاکس)
+        </label>
+        <label style="display:block; margin-bottom:8px;">
+          <input type="radio" name="payment_method" value="bank"> انتقال بانکی / کارت‌به‌کارت
+        </label>
+      </div>
+
+      <!-- بخش اطلاعات بانکی (پنهان تا کاربر انتخاب کند) -->
+      <div id="bankInfo" class="bank-box">
+        <strong>اطلاعات بانکی برای واریز (نمونه تست)</strong>
+        <p class="note">
+          نام صاحب حساب: <span id="bank_name">سارا محمدی</span><br>
+          شماره کارت: <span id="bank_card">6037 9911 2233 4455</span><br>
+          شماره‌شبا (اختیاری): <span id="bank_sheba">IR123456789000000000000000</span><br>
+        </p>
+        <p class="note">لطفاً بعد از واریز، <strong>تصویر رسید</strong> را آپلود کنید یا <strong>شناسه تراکنش</strong> را وارد نمایید. در قسمت توضیحات واریز شماره سفارش و نام خود را وارد کنید.</p>
+
+        <label class="required" style="margin-top:8px;">آپلود عکس رسید/فیش پرداخت:</label>
+        <input type="file" id="payment_receipt" name="payment_receipt" accept="image/*,application/pdf">
+
+        <label style="margin-top:10px;">شناسه تراکنش (در صورت وجود):</label>
+        <input type="text" id="payment_ref" name="payment_ref" placeholder="مثلا: 1234567890">
+      </div>
+
+      <button type="submit">ثبت سفارش و ثبت پرداخت</button>
+    </form>
+
+    <section style="margin-top:24px; font-size:0.95rem; color:#555;">
+      <h4>راهنما</h4>
+      <ul>
+        <li>قیمت‌ها فعلاً با حروف A/B/C نمایش داده می‌شوند — بعداً به راحتی در فایل HTML می‌توانید اینها را با قیمت واقعی جایگزین کنید.</li>
+        <li>اگر خواستید بخش آپلود آهنگ مستقیم (آپلود فایل داخل فرم) اضافه شود — بگید تا اضافه کنم (نیاز به سرور/فضای ذخیره می‌شود).</li>
+        <li>برای تغییر متن بانک: مقدار داخل <code>&lt;span id="bank_name"&gt;</code> و <code>bank_card</code> و <code>bank_sheba</code> را ویرایش کنید.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Botin Art | تمامی حقوق محفوظ است.
+  </footer>
+
+  <script>
+    // نمایش/پنهان بخش بانکی
+    const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+    const bankInfo = document.getElementById('bankInfo');
+    const receiptInput = document.getElementById('payment_receipt');
+
+    paymentRadios.forEach(r => {
+      r.addEventListener('change', () => {
+        if (r.value === 'bank' && r.checked) {
+          bankInfo.style.display = 'block';
+          receiptInput.setAttribute('required', 'required');
+        } else if (r.value === 'cod' && r.checked) {
+          bankInfo.style.display = 'none';
+          receiptInput.removeAttribute('required');
+        }
+      });
+    });
+
+    // اعتبارسنجی فرم قبل از ارسال
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const checked = document.querySelector('input[name="payment_method"]:checked').value;
+      const fullname = document.querySelector('input[name="fullname"]').value.trim();
+      const phone = document.querySelector('input[name="phone"]').value.trim();
+      const postal = document.querySelector('input[name="postal_code"]').value.trim();
+      const address = document.querySelector('textarea[name="address"]').value.trim();
+
+      if (!fullname || !phone || !postal || !address) {
+        alert('لطفاً همه‌ی اطلاعات ارسال (نام، شماره تماس، کد پستی و آدرس) را کامل وارد کنید.');
+        return;
+      }
+
+      if (checked === 'bank') {
+        const receipt = document.getElementById('payment_receipt').files.length;
+        if (!receipt) {
+          const ok = confirm('هنوز رسید پرداخت را آپلود نکرده‌اید. آیا مطمئنید ادامه می‌دهید؟ (پیشنهاد می‌شود رسید را آپلود کنید تا سفارش سریع‌تر تایید شود)');
+          if (!ok) return;
+        }
+        alert('سفارش با روش انتقال بانکی ثبت شد. پس از ارسال رسید و بررسی، سفارش تأیید خواهد شد.');
+      } else {
+        alert('سفارش ثبت شد؛ پرداخت در زمان تحویل انجام می‌شود.');
+      }
+
+      // TODO: ارسال فرم به سرور یا ذخیرهٔ اطلاعات سفارش (مثلاً Google Sheets / API) را اینجا اضافه کنید.
+    });
+  </script>
+</body>
+</html>
